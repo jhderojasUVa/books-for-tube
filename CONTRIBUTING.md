@@ -394,6 +394,69 @@ export function getStoriesByDuration(
 
 ## Testing Guidelines
 
+## Testing Guidelines
+
+### Running Tests
+
+The project uses **Vitest** for unit/integration tests and **Playwright** for E2E tests.
+
+```bash
+# Run all unit and integration tests
+npm test
+
+# Run tests once (CI mode)
+npm run test:run
+
+# Generate coverage report
+npm run test:coverage
+
+# Open visual test UI
+npm run test:ui
+
+# Run E2E tests
+npm run test:e2e
+
+# Run E2E tests with UI
+npm run test:e2e:ui
+
+# Debug E2E tests
+npm run test:e2e:debug
+```
+
+### Writing Tests
+
+**Unit Tests (TDD):**
+- Place in `test/unit/`
+- Test utilities and helper functions
+- Mock file system and external APIs
+- Aim for 100% coverage
+
+**Integration Tests (TDD):**
+- Place in `test/integration/`
+- Test API routes end-to-end
+- Mock external services
+- Test error handling
+
+**Component Tests (BDD):**
+- Place in `test/components/`
+- Test user interactions
+- Use React Testing Library
+- Write scenario-based tests
+
+**E2E Tests:**
+- Place in `test/e2e/`
+- Test complete user journeys
+- Mock API responses
+- Test on multiple browsers
+
+### Test Coverage
+
+Current coverage (as of last update):
+- **99.17%** statement coverage
+- **88.05%** branch coverage
+- **96.42%** function coverage
+- **76 tests** passing
+
 ### Manual Testing Checklist
 
 Before submitting a PR, test:

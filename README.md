@@ -1,5 +1,10 @@
 # Books for Tube 📚🚇
 
+![Tests](https://github.com/YOUR_USERNAME/books-for-tube/workflows/Test%20and%20Build/badge.svg)
+![Coverage](https://img.shields.io/badge/coverage-99.17%25-brightgreen)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue)
+![Next.js](https://img.shields.io/badge/Next.js-16.2-black)
+
 Find the perfect short story for your public transport journey! This Next.js application uses Google Maps to calculate your travel time and suggests downloadable stories that match your journey duration.
 
 ## Features
@@ -9,7 +14,9 @@ Find the perfect short story for your public transport journey! This Next.js app
 - 📖 **Story Suggestions** - Automatically matched stories based on journey duration
 - ⬇️ **Download Stories** - Save stories as markdown files for offline reading
 - 📱 **Responsive Design** - Works beautifully on mobile and desktop
-- ⚡ **Next.js 14** - Built with the latest App Router and TypeScript
+- ⚡ **Next.js 16** - Built with the latest App Router and TypeScript
+- 🧪 **Comprehensive Testing** - 76 tests with 99% coverage + E2E tests
+- 🚀 **CI/CD Pipeline** - Automated testing and deployment gates
 
 ## Getting Started
 
@@ -17,8 +24,11 @@ Find the perfect short story for your public transport journey! This Next.js app
 
 - Node.js 20 or higher
 - Google Maps API key with Directions API enabled
+- **Optional:** Docker Desktop (for devcontainer development)
 
-### Installation
+### Option 1: Local Development
+
+#### Installation
 
 1. Clone the repository:
 ```bash
@@ -39,6 +49,47 @@ cp .env.example .env.local
 4. Add your Google Maps API key to `.env.local`:
 ```
 GOOGLE_MAPS_API_KEY=your_api_key_here
+```
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Option 2: DevContainer (VS Code)
+
+For a consistent development environment with all dependencies pre-configured:
+
+#### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop) (must be running)
+- [VS Code](https://code.visualstudio.com/)
+- [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+
+#### Steps
+1. Open the project folder in VS Code
+2. VS Code should detect the devcontainer and show a prompt:
+   - Click **"Reopen in Container"**
+3. Or manually:
+   - Press `F1` or `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`)
+   - Type: "Dev Containers: Reopen in Container"
+   - Press Enter
+
+The container will automatically:
+- Use Node.js 20
+- Install npm dependencies
+- Forward port 3000
+- Install ESLint and GitHub Copilot extensions
+
+**Inside the container:**
+```bash
+# Create your .env.local file
+cp .env.example .env.local
+# Add your Google Maps API key to .env.local
+
+# Start development
+npm run dev
 ```
 
 ### Get a Google Maps API Key
@@ -82,6 +133,45 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Running Tests
+
+The project has comprehensive test coverage with Vitest and Playwright:
+
+```bash
+# Run all unit and integration tests
+npm test
+
+# Run tests once (CI mode)
+npm run test:run
+
+# Generate coverage report
+npm run test:coverage
+
+# Run tests with visual UI
+npm run test:ui
+
+# First-time E2E setup (install browsers)
+./scripts/setup-e2e.sh
+# or manually: npx playwright install
+
+# Run E2E tests with Playwright
+npm run test:e2e
+
+# Run E2E tests with UI mode
+npm run test:e2e:ui
+
+# Debug E2E tests
+npm run test:e2e:debug
+```
+
+**Note:** E2E tests require Playwright browsers to be installed first. Run `./scripts/setup-e2e.sh` or `npx playwright install` before running E2E tests for the first time.
+
+**Test Coverage:**
+- ✅ 76 unit and integration tests
+- ✅ 99.17% statement coverage
+- ✅ E2E tests across Chromium, Firefox, WebKit
+- ✅ Mobile and tablet viewport testing
+
 ### Build for Production
 
 ```bash
@@ -91,7 +181,21 @@ npm start
 
 ## AWS Deployment
 
-This project includes Terraform configuration for deploying to AWS Amplify.
+This project includes Terraform configuration for deploying to AWS Amplify with **automated test gates** to prevent broken deployments.
+
+### Deployment Pipeline
+
+**GitHub Actions CI/CD:**
+1. ✅ Runs Vitest unit & integration tests (76 tests)
+2. ✅ Runs Playwright E2E tests (multi-browser)
+3. ✅ Generates coverage reports
+4. ✅ Builds Next.js application
+5. ⚠️ **Deployment BLOCKED if tests fail**
+
+**AWS Amplify Deployment:**
+1. Tests run again in Amplify build environment
+2. Build only proceeds if all tests pass
+3. Automatic deployment on successful build
 
 ### Quick Deployment
 
