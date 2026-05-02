@@ -6,7 +6,7 @@ resource "aws_amplify_app" "books_for_tube" {
   # GitHub OAuth token for repository access
   access_token = var.github_access_token
 
-  # Build settings for Next.js
+  # Build settings for Next.js with test gates
   build_spec = <<-EOT
     version: 1
     frontend:
@@ -16,7 +16,12 @@ resource "aws_amplify_app" "books_for_tube" {
             - npm ci
         build:
           commands:
+            - echo "Running tests before build..."
+            - npm run test:run
+            - echo "✅ All tests passed"
+            - echo "Building Next.js application..."
             - npm run build
+            - echo "✅ Build successful"
       artifacts:
         baseDirectory: .next
         files:
