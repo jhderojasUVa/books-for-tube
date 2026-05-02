@@ -150,6 +150,10 @@ npm run test:coverage
 # Run tests with visual UI
 npm run test:ui
 
+# First-time E2E setup (install browsers)
+./scripts/setup-e2e.sh
+# or manually: npx playwright install
+
 # Run E2E tests with Playwright
 npm run test:e2e
 
@@ -159,6 +163,8 @@ npm run test:e2e:ui
 # Debug E2E tests
 npm run test:e2e:debug
 ```
+
+**Note:** E2E tests require Playwright browsers to be installed first. Run `./scripts/setup-e2e.sh` or `npx playwright install` before running E2E tests for the first time.
 
 **Test Coverage:**
 - ✅ 76 unit and integration tests

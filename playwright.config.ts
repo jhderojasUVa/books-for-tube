@@ -41,31 +41,33 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-
-    /* Test against mobile viewports */
-    {
-      name: 'Mobile Chrome',
-      use: { ...devices['Pixel 5'] },
-    },
-    {
-      name: 'Mobile Safari',
-      use: { ...devices['iPhone 12'] },
-    },
-
-    /* Test against tablet */
-    {
-      name: 'iPad',
-      use: { ...devices['iPad Pro'] },
-    },
+    // Uncomment below to test on additional browsers
+    // Note: Requires system dependencies - run: sudo npx playwright install-deps
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+    //
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
+    //
+    // /* Test against mobile viewports */
+    // {
+    //   name: 'Mobile Chrome',
+    //   use: { ...devices['Pixel 5'] },
+    // },
+    // {
+    //   name: 'Mobile Safari',
+    //   use: { ...devices['iPhone 12'] },
+    // },
+    //
+    // /* Test against tablet */
+    // {
+    //   name: 'iPad',
+    //   use: { ...devices['iPad Pro'] },
+    // },
   ],
 
   /* Run your local dev server before starting the tests */
